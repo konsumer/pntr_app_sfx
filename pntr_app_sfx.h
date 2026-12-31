@@ -996,7 +996,7 @@ pntr_sound* pntr_app_sfx_sound(pntr_app* app, SfxParams* params) {
   PNTR_MEMCPY(w, &wav_header, sizeof(wav_header));
   PNTR_MEMCPY((void*)((int64_t)w + sizeof(wav_header)), synth->samples.u8, sampleCount);
 
-  pntr_sound* s = pntr_load_sound_from_memory(PNTR_APP_SOUND_TYPE_WAV, w, sampleCount + sizeof(wav_header));
+  pntr_sound* s = pntr_load_sound_from_memory(app, PNTR_APP_SOUND_TYPE_WAV, w, sampleCount + sizeof(wav_header));
   if (synth != NULL) {
     PNTR_FREE(synth);
   }
